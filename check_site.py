@@ -94,9 +94,12 @@ def main() -> None:
     for name in ("terms.html", "delete-account.html"):
         if "https://apps.apple.com/account/subscriptions" not in parsed[name].links:
             raise SystemExit(f"{name}: Apple subscription management link missing")
-    for name in ("privacy.html", "terms.html"):
+    # The owner chose (2026-12-01) to keep the name off the privacy page.
+    for name in ("terms.html",):
         if "Brandon Stevens Aragón Mejía" not in (ROOT / name).read_text(encoding="utf-8"):
             raise SystemExit(f"{name}: legal owner identity missing")
+    if "Brandon Stevens Aragón Mejía" in (ROOT / "privacy.html").read_text(encoding="utf-8"):
+        raise SystemExit("privacy.html: owner name must not appear")
     print(f"Checked {len(HTML_FILES)} bilingual pages, local links, anchors, landmarks, legal identity, and effective dates.")
 
 
