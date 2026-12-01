@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Petfy</title>
+<style>
+  :root { --bg: #FAF7F2; --card: #FFFFFF; --text: #2B2118; --muted: #6B5E52; --brand: #C0400A; --line: #EADFD3; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #16110D; --card: #221A14; --text: #F6EFE8; --muted: #BCAE9F; --brand: #FF9F6B; --line: #3A2E25; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 460px; margin: 0 auto; padding: 24px 16px 40px; }
+  .brand { color: var(--brand); font-weight: 700; letter-spacing: .02em; margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+  .photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--line); }
+  .body { padding: 20px; }
+  h1 { margin: 0 0 4px; font-size: 30px; }
+  .meta { color: var(--muted); margin: 0 0 16px; }
+  .message { background: var(--bg); border-radius: 16px; padding: 14px 16px; margin: 0 0 16px; white-space: pre-wrap; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 20px; }
+  .empty { text-align: center; padding: 48px 16px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">🐾 Petfy</div>
+  <div id="app" class="empty" aria-live="polite">…</div>
+</main>
+<script>
+  // Public card of a pet: what its owner chose to show. Data comes from the
+  // pet-card function by the token in the link; nothing is stored here.
+  (function () {
+    var es = (navigator.language || 'es').toLowerCase().indexOf('es') === 0;
+    var text = es ? {
+      notFound: 'Esta ficha no existe o su dueño la desactivó.',
+      error: 'No se pudo cargar la ficha. Inténtalo más tarde.',
+      vaccines: 'Vacunas', born: 'Nació en', note: 'Ficha creada con Petfy. Su dueño decide qué se muestra aquí.',
+      species: { perro: 'Perro', gato: 'Gato', conejo: 'Conejo', ave: 'Ave', reptil: 'Reptil', otro: 'Mascota' },
+      sex: { macho: 'Macho', hembra: 'Hembra' }
+    } : {
+      notFound: 'This card does not exist or its owner turned it off.',
+      error: 'The card could not be loaded. Try again later.',
+      vaccines: 'Vaccines', born: 'Born in', note: 'Card made with Petfy. Its owner decides what it shows.',
+      species: { perro: 'Dog', gato: 'Cat', conejo: 'Rabbit', ave: 'Bird', reptil: 'Reptile', otro: 'Pet' },
+      sex: { macho: 'Male', hembra: 'Female' }
+    };
+    document.documentElement.lang = es ? 'es' : 'en';
+    var app = document.getElementById('app');
+    function el(tag, cls, value) { var n = document.createElement(tag); if (cls) n.className = cls; if (value != null) n.textContent = value; return n; }
+    var token = new URLSearchParams(location.search).get('t') || '';
+    if (!/^[A-Za-z0-9_-]{22}$/.test(token)) { app.textContent = text.notFound; return; }
+    fetch('https://dllgrrzghpfdqnqdvihu.supabase.co/functions/v1/pet-card?t=' + encodeURIComponent(token))
+      .then(function (r) { if (r.status === 404) throw new Error('nf'); if (!r.ok) throw new Error('err'); return r.json(); })
+      .then(function (pet) {
+        app.className = '';
+        app.textContent = '';
+        var card = el('article', 'card');
+        if (pet.photoUrl) { var img = el('img', 'photo'); img.src = pet.photoUrl; img.alt = pet.name; card.appendChild(img); }
+        var body = el('div', 'body');
+        body.appendChild(el('h1', null, pet.name));
+        var meta = [text.species[pet.species] || text.species.otro, pet.breed, pet.sex ? text.sex[pet.sex] : null, pet.birthYear ? text.born + ' ' + pet.birthYear : null].filter(Boolean).join(' · ');
+        body.appendChild(el('p', 'meta', meta));
+        if (pet.message) body.appendChild(el('p', 'message', pet.message));
+        if (pet.vaccines && pet.vaccines.length) {
+          body.appendChild(el('h2', null, text.vaccines));
+          var list = el('ul');
+          pet.vaccines.forEach(function (v) {
+            var li = el('li'); li.appendChild(el('span', null, v.name));
+            var d = new Date(v.date + 'T12:00:00');
+            li.appendChild(el('span', null, isNaN(d) ? v.date : d.toLocaleDateString(es ? 'es' : 'en', { day: 'numeric', month: 'short', year: 'numeric' })));
+            list.appendChild(li);
+          });
+          body.appendChild(list);
+        }
+        body.appendChild(el('p', 'note', text.note));
+        card.appendChild(body);
+        app.appendChild(card);
+        document.title = pet.name + ' · Petfy';
+      })
+      .catch(function (e) { app.textContent = e.message === 'nf' ? text.notFound : text.error; });
+  })();
+</script>
+</body>
+</html>
