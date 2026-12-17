@@ -9,8 +9,8 @@ from pathlib import Path
 from content import PAGES
 
 ROOT = Path(__file__).resolve().parent
-POLICY_VERSION = "1.0"
-EFFECTIVE_DATE = "2026-09-15"
+POLICY_VERSION = "1.1"
+EFFECTIVE_DATE = "2026-12-17"
 
 
 def localized(es: str, en: str, tag: str = "span") -> str:
@@ -85,7 +85,7 @@ def page_shell(title: str, description: str, body: str, current: str, es_title: 
 
 def document_meta() -> str:
     return f'''<div class="document-meta" role="note">
-      <time datetime="{EFFECTIVE_DATE}">{localized('Vigente desde el 15 de septiembre de 2026', 'Effective September 15, 2026')}</time>
+      <time datetime="{EFFECTIVE_DATE}">{localized('Vigente desde el 17 de diciembre de 2026', 'Effective December 17, 2026')}</time>
       <span>{localized('Versión', 'Version')} {POLICY_VERSION}</span>
     </div>'''
 

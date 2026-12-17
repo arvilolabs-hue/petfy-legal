@@ -64,7 +64,7 @@ def main() -> None:
         if page.images_without_alt:
             errors.append(f"{path.name}: image without alt attribute")
         if path.name not in {"index.html", "support.html"}:
-            if "document-meta" not in page.classes or 'datetime="2026-09-15"' not in text:
+            if "document-meta" not in page.classes or 'datetime="2026-12-17"' not in text:
                 errors.append(f"{path.name}: effective date or version missing")
         if any(marker in text.lower() for marker in ("borrador", "texto en revisión", "text under review", "still drafts", "noindex,nofollow")):
             errors.append(f"{path.name}: release placeholder remains")
