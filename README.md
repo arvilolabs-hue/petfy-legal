@@ -23,6 +23,6 @@ Abre `http://localhost:8765/index.html`. Antes de confirmar cambios, ejecuta `py
 
 ## Estado de publicación
 
-Las páginas jurídicas muestran **versión 1.0, vigente desde el 15 de septiembre de 2026**. La identidad visual pública es Arvilo Labs; privacidad y condiciones identifican a Brandon Stevens Aragón Mejía como titular y responsable. Soporte, privacidad y eliminación de cuenta usan `arvilolabs@gmail.com`. `RELEASE_DECISIONS.md` conserva las comprobaciones de lanzamiento internacional y la app debe enlazar la misma versión antes de presentarse a revisión.
+Las páginas jurídicas muestran **versión 1.0, vigente desde el 15 de septiembre de 2026**. Todas las páginas públicas, también las jurídicas, muestran solo Arvilo Labs. Soporte, privacidad y eliminación de cuenta usan `arvilolabs@gmail.com`. `RELEASE_DECISIONS.md` conserva las comprobaciones de lanzamiento internacional y la app debe enlazar la misma versión antes de presentarse a revisión.
 
 El sitio público actual sigue en `https://arvilolabs-hue.github.io/petfy-legal/`; este repositorio local puede probarse antes de cambiar GitHub Pages.

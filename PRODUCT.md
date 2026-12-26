@@ -15,7 +15,7 @@ This is the public home, support center, and document library for Petfy. A visit
 - Petfy launches on the App Store for iPhone and iPad only. The current release does not include Google Play.
 - Petfy Premium has weekly and annual auto-renewing options through Apple; current prices are shown by the App Store at purchase time.
 - The owner uses **Arvilo Labs** as the visible brand for Petfy and future apps. The owner says Arvilo Labs is not yet registered as a separate legal entity.
-- The public contact chosen by the owner is `arvilolabs@gmail.com`. The owner confirms that it receives messages and that they will monitor it for support, privacy, and deletion requests. The brand-facing pages show Arvilo Labs, while the legal pages identify Brandon Stevens Aragón Mejía as the actual owner and controller. Do not publish the personal phone or postal address on this site.
+- The public contact chosen by the owner is `arvilolabs@gmail.com`. The owner confirms that it receives messages and that they will monitor it for support, privacy, and deletion requests. All public pages, legal ones included, show only Arvilo Labs; the owner's personal name stays off this site. Do not publish the personal phone or postal address on this site.
 - The owner chooses no additional Petfy-wide minimum age; local child-privacy requirements still need assessment.
 - Spanish and English are the first full public site languages. Other launch locales require reviewed translations before legal publication.
 
